@@ -78,10 +78,14 @@ struct HomeView: View {
                     }
                 }
 
-                Button(action: openYouTube) {
-                    Label("Open YouTube", systemImage: "play.rectangle.fill")
+                VStack(spacing: 4) {
+                    Button(action: openYouTube) {
+                        Label("Open YouTube", systemImage: "play.rectangle.fill")
+                    }
+                    .buttonStyle(.pill(.secondary))
+
+                    YouTubeAppLink(mode: nil, watchInFeedom: openYouTube)
                 }
-                .buttonStyle(.pill(.secondary))
             }
         }
     }

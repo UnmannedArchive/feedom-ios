@@ -38,6 +38,8 @@ struct ActiveCard: View {
                     }
                     .buttonStyle(.pill(.primary(mode)))
 
+                    YouTubeAppLink(mode: mode, watchInFeedom: openYouTube)
+
                     HStack(spacing: 12) {
                         Button(action: addTime) {
                             Label("15 min", systemImage: "plus")
