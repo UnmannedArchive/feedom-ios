@@ -1,0 +1,7 @@
+// Feedom build settings.
+//
+// To put Feedom on your own iPhone, you only need to pick your Team in Xcode
+// (Feedom target and FeedomWidgets target > Signing & Capabilities > Team).
+// The app ID below includes your team ID automatically, so it's unique to you.
+
+FEEDOM_BUNDLE_ID = app.feedom.ios.team$(DEVELOPMENT_TEAM)
