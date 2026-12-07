@@ -36,6 +36,17 @@ struct AboutView: View {
                             text: "When the timer ends (or you tap End now), YouTube goes back to how it was. The countdown also shows on your Lock Screen.")
                 }
 
+                Section("The YouTube app") {
+                    InfoRow(symbol: "arrow.uturn.backward.circle.fill", tint: Color(hex: 0xE62117),
+                            title: "Get sent back to Feedom",
+                            text: "iPhone apps can't change other apps. You can make the YouTube app send you to Feedom while a mode is on.")
+                    NavigationLink {
+                        RedirectSetupView()
+                    } label: {
+                        Label("Set it up", systemImage: "gearshape.fill")
+                    }
+                }
+
                 Section("Privacy") {
                     InfoRow(symbol: "lock.shield.fill", tint: Mode.accessibility.accent,
                             title: "Everything stays on this iPhone",

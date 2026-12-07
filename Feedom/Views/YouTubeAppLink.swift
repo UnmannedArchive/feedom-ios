@@ -7,6 +7,7 @@ struct YouTubeAppLink: View {
     var watchInFeedom: () -> Void
 
     @Environment(\.openURL) private var openURL
+    @Environment(FeedomStore.self) private var store
     @State private var confirming = false
 
     private static let app = URL(string: "youtube://")!
@@ -28,7 +29,10 @@ struct YouTubeAppLink: View {
             isPresented: $confirming, titleVisibility: .visible
         ) {
             Button("Watch in Feedom", action: watchInFeedom)
-            Button("Open the YouTube app anyway", action: open)
+            Button("Open the YouTube app anyway") {
+                store.allowYouTubeAppForCurrentSession()
+                open()
+            }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("iPhone apps can't change other apps, so Feedom can only change YouTube inside Feedom. Your timer keeps running either way.")

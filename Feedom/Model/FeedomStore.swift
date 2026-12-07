@@ -35,8 +35,11 @@ final class FeedomStore {
     var toast: Toast?
     /// Set by a Home Screen quick action; RootView opens that mode's preview.
     var pendingQuickAction: Mode?
+    /// Set when the "Back to Feedom" automation brings you here from the YouTube app; RootView opens YouTube in Feedom.
+    var pendingOpenYouTube = false
 
     private static let key = "feedom.active.v1"
+    private static let youTubeAppKey = "feedom.youtubeApp.allowedSession"
     private static let notificationID = "feedom.mode.ended"
     @ObservationIgnored private var ticker: Timer?
 
@@ -100,6 +103,25 @@ final class FeedomStore {
         if extend(by: 15 * 60, sessionID: sessionID) {
             await syncLiveActivity()
         }
+    }
+
+    // MARK: - YouTube app
+
+    /// You chose "Open the YouTube app anyway": don't send you back for the rest of this mode.
+    func allowYouTubeAppForCurrentSession() {
+        UserDefaults.standard.set(active?.id, forKey: Self.youTubeAppKey)
+    }
+
+    /// Called by the "Back to Feedom" automation when the YouTube app opens.
+    /// Returns true if Feedom should come forward (a mode is on and you didn't choose the YouTube app).
+    func redirectFromYouTubeApp() -> Bool {
+        checkExpiry()
+        guard let session = active,
+              UserDefaults.standard.string(forKey: Self.youTubeAppKey) != session.id else { return false }
+        pendingOpenYouTube = true
+        toast = Toast(text: "\(session.mode.label) is on, so YouTube opens in Feedom.",
+                      symbol: session.mode.symbol, mode: session.mode)
+        return true
     }
 
     func checkExpiry() {

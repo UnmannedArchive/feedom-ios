@@ -78,7 +78,12 @@ Good to know:
 2. Choose how long, tap **See what will change**, then **Confirm**.
 3. YouTube opens inside Feedom with the mode on. Tap the colored pill at the top to get back to Feedom.
 
-The modes work on YouTube *inside Feedom*. They can't change the separate YouTube app, because iPhone apps aren't allowed to change other apps. To see your own feed, sign in from YouTube's **You** tab inside Feedom. If Google won't let you sign in there, every mode still works signed out.
+The modes work on YouTube *inside Feedom*. They can't change the separate YouTube app, because iPhone apps aren't allowed to change other apps. Two things help with that:
+
+- **Open the YouTube app instead** (under the YouTube buttons) opens the real app. If a mode is on, Feedom warns you first that the mode won't apply there.
+- **Get sent back to Feedom.** You can set up a Shortcuts automation once, so that opening the YouTube app while a mode is on brings you to YouTube in Feedom. When no mode is on, the YouTube app opens like normal. The steps are in Feedom under **ⓘ › The YouTube app › Set it up**. This needs iOS 26 or newer.
+
+To see your own feed, sign in from YouTube's **You** tab inside Feedom. If Google won't let you sign in there, every mode still works signed out.
 
 ## Privacy
 

@@ -12,6 +12,7 @@ struct RootView: View {
     @State private var showYouTube = false
     @State private var showGuest = false
     @State private var showAbout = false
+    @State private var showRedirectSetup = false
     /// One YouTube browser for the whole app, so a mode can be undone even while YouTube isn't on screen,
     /// and so you keep your place when you come back.
     @State private var mainBrowser: Browser?
@@ -67,6 +68,9 @@ struct RootView: View {
             // Runs even when YouTube is closed, so End now / timer end put YouTube's settings back right away.
             mainBrowser?.apply(session)
         }
+        .sheet(isPresented: $showRedirectSetup) {
+            NavigationStack { RedirectSetupView() }
+        }
         .sheet(isPresented: $showAbout) {
             AboutView(replayIntro: { onboarded = false })
         }
@@ -75,6 +79,14 @@ struct RootView: View {
                 .environment(store)
         }
         .onAppear(perform: applyLaunchScreen)
+        .onChange(of: store.pendingOpenYouTube, initial: true) { _, open in
+            guard open else { return }
+            store.pendingOpenYouTube = false
+            showGuest = false
+            showAbout = false
+            path = []
+            openYouTube()
+        }
         .onChange(of: store.pendingQuickAction, initial: true) { _, mode in
             guard let mode else { return }
             store.pendingQuickAction = nil
@@ -115,6 +127,8 @@ struct RootView: View {
         case "youtube": openYouTube()
         case "guestYouTube": openGuest()
         case "about": showAbout = true
+        case "redirect": _ = store.redirectFromYouTubeApp()
+        case "redirectSetup": showRedirectSetup = true
         default: break
         }
         // -feedomEndAfter 20 [-feedomCloseFirst YES]: test that ending a mode puts YouTube back,
