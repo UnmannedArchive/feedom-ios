@@ -45,6 +45,17 @@ struct OnboardingView: View {
                 .sensoryFeedback(.selection, trigger: page)
             }
         }
+        #if DEBUG
+        .task {
+            guard UserDefaults.standard.bool(forKey: "feedomDemo") else { return }
+            for _ in 0..<2 {
+                try? await Task.sleep(for: .seconds(3.2))
+                withAnimation { page += 1 }
+            }
+            try? await Task.sleep(for: .seconds(3.2))
+            done()
+        }
+        #endif
     }
 
     private var welcome: some View {

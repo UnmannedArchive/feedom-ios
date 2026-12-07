@@ -10,7 +10,6 @@ struct RootView: View {
     @Environment(FeedomStore.self) private var store
     @State private var path: [Route] = []
     @State private var showYouTube = false
-    @State private var showGuest = false
     @State private var showAbout = false
     @State private var showRedirectSetup = false
     /// One YouTube browser for the whole app, so a mode can be undone even while YouTube isn't on screen,
@@ -59,10 +58,9 @@ struct RootView: View {
                 YouTubeScreen(browser: mainBrowser).environment(store)
             }
         }
-        .fullScreenCover(isPresented: $showGuest, onDismiss: { guestBrowser = nil }) {
-            if let guestBrowser {
-                YouTubeScreen(browser: guestBrowser).environment(store)
-            }
+        // Item-based, so the cover always has its browser (a Bool + optional could show a blank screen).
+        .fullScreenCover(item: $guestBrowser) { browser in
+            YouTubeScreen(browser: browser).environment(store)
         }
         .onChange(of: store.active) { _, session in
             // Runs even when YouTube is closed, so End now / timer end put YouTube's settings back right away.
@@ -82,7 +80,7 @@ struct RootView: View {
         .onChange(of: store.pendingOpenYouTube, initial: true) { _, open in
             guard open else { return }
             store.pendingOpenYouTube = false
-            showGuest = false
+            guestBrowser = nil
             showAbout = false
             path = []
             openYouTube()
@@ -91,7 +89,7 @@ struct RootView: View {
             guard let mode else { return }
             store.pendingQuickAction = nil
             showYouTube = false
-            showGuest = false
+            guestBrowser = nil
             showAbout = false
             if store.active == nil {
                 path = [.configure(mode), .preview(mode, .halfHour)]
@@ -108,7 +106,6 @@ struct RootView: View {
 
     private func openGuest() {
         guestBrowser = Browser(isGuest: true, session: nil)
-        showGuest = true
     }
 
     /// Debug-only: -feedomScreen configure|preview|guest|youtube|guestYouTube [-feedomPick discover]
@@ -131,6 +128,10 @@ struct RootView: View {
         case "redirectSetup": showRedirectSetup = true
         default: break
         }
+        if defaults.bool(forKey: "feedomDemo") {
+            onboarded = false
+            Task { @MainActor in await runDemo() }
+        }
         // -feedomEndAfter 20 [-feedomCloseFirst YES]: test that ending a mode puts YouTube back,
         // including when YouTube has been closed first.
         let endAfter = defaults.double(forKey: "feedomEndAfter")
@@ -149,4 +150,55 @@ struct RootView: View {
         }
         #endif
     }
+
+    #if DEBUG
+    /// -feedomDemo YES: walks through every screen on its own, for a screen recording.
+    private func runDemo() async {
+        func wait(_ seconds: Double) async { try? await Task.sleep(for: .seconds(seconds)) }
+        let video = URL(string: "https://m.youtube.com/watch?v=Ks-_Mh1QhMc")!
+        await wait(1)
+        while !onboarded { await wait(0.3) }
+        await wait(2.5)
+
+        for mode in [Mode.relax, .discover, .accessibility] {
+            path = [.configure(mode)]
+            await wait(2.6)
+            path.append(.preview(mode, .halfHour))
+            await wait(3.4)
+            store.start(mode, for: .halfHour)
+            path.removeAll()
+            await wait(0.45)
+            if mainBrowser == nil { mainBrowser = Browser(isGuest: false, session: store.active) }
+            if mode == .discover { mainBrowser?.goHome() }
+            if mode == .accessibility { mainBrowser?.webView.load(URLRequest(url: video)) }
+            showYouTube = true
+            await wait(mode == .relax ? 5.5 : 7)
+            if mode == .relax {
+                mainBrowser?.webView.load(URLRequest(url: video))
+                await wait(6.5)
+            }
+            showYouTube = false
+            await wait(3.4)
+            store.endNow()
+            await wait(2.6)
+            if mode == .relax { mainBrowser?.goHome() }
+        }
+
+        path = [.guest]
+        await wait(3)
+        path.removeAll()
+        openGuest()
+        await wait(8)
+        guestBrowser = nil
+        await wait(1.5)
+
+        showAbout = true
+        await wait(3.5)
+        showAbout = false
+        await wait(0.8)
+        showRedirectSetup = true
+        await wait(5)
+        showRedirectSetup = false
+    }
+    #endif
 }

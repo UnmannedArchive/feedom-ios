@@ -156,6 +156,9 @@ final class FeedomStore {
     }
 
     private func scheduleEndNotification(for session: ActiveSession) {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "feedomDemo") { return } // no permission popup in demo recordings
+        #endif
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [Self.notificationID])
         notificationGeneration += 1

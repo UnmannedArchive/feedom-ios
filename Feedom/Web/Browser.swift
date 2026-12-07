@@ -5,7 +5,7 @@ import WebKit
 /// Guest browsers use a non-persistent data store: signed out, nothing kept.
 @MainActor
 @Observable
-final class Browser: NSObject {
+final class Browser: NSObject, Identifiable {
     let webView: WKWebView
     let isGuest: Bool
     var canGoBack = false
