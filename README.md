@@ -30,7 +30,9 @@ You can run a mode for 1 minute (for demos), 30 minutes, 1 hour, 2 hours, or unt
 
 Long-press the Feedom icon on your Home Screen to jump straight to Relax, Discover or Accessibility.
 
-## Put Feedom on your iPhone
+## Put Feedom on your iPhone (with a Mac)
+
+No Mac? Skip to [Install it from a Windows PC](#no-mac-install-it-from-a-windows-pc).
 
 It takes about 10 minutes the first time. You need:
 
@@ -51,6 +53,24 @@ It takes about 10 minutes the first time. You need:
 7. **Trust the app.** The first time, the iPhone says "Untrusted Developer". Go to **Settings › General › VPN & Device Management**, tap your Apple ID and tap **Trust**. Then open Feedom.
 
 With a free Apple ID, apps you install this way stop opening after 7 days. When that happens, plug the iPhone in and press ▶ again. Your settings stay.
+
+## No Mac? Install it from a Windows PC
+
+You can put Feedom on your iPhone from a Windows computer with **Sideloadly**, a free tool that installs apps using your own Apple ID. It takes about 20 minutes the first time.
+
+1. **Download Feedom.** Go to the [latest release](https://github.com/UnmannedArchive/feedom-ios/releases/latest) and download **Feedom.ipa**.
+2. **Install iTunes and iCloud from Apple's website**, not from the Microsoft Store. If you already have the Microsoft Store versions, uninstall them first. Sideloadly needs Apple's website versions to talk to the iPhone.
+3. **Install Sideloadly** from [sideloadly.io](https://sideloadly.io).
+4. **Connect your iPhone.** Plug it in with a cable, unlock it and tap **Trust**. Open iTunes once and check that it shows your iPhone.
+5. **Install Feedom.** Open Sideloadly and check that your iPhone is selected. Drag **Feedom.ipa** onto the app icon on the left. Type your Apple ID email and click **Start**. Enter your Apple ID password, plus the 6-digit code if it asks for one.
+6. **On the iPhone, turn on Developer Mode.** Go to **Settings › Privacy & Security › Developer Mode** and turn it on. The iPhone restarts. After it restarts, tap **Turn On**.
+7. **Trust the app.** Go to **Settings › General › VPN & Device Management**, tap your Apple ID and tap **Trust**. Then open Feedom.
+
+Good to know:
+
+- Sideloadly is made by an independent developer, not by Apple, and it asks for your Apple ID password. If you'd rather not use your main Apple ID, make a new free one just for this.
+- With a free Apple ID, the app stops opening after 7 days. When that happens, plug the iPhone in and click **Start** in Sideloadly again. Your settings stay.
+- If Sideloadly shows an error about the app ID limit or about app extensions, open its **Advanced options**, turn on the option to remove app extensions and click Start again. Feedom works the same, but the countdown won't show on the Lock Screen.
 
 ## Using it
 
